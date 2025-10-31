@@ -25,6 +25,8 @@
 import QtQuick 2.0
 import SddmComponents 2.0
 
+import "Components"
+
 Rectangle {
     id: container
     width: 640
