@@ -1,8 +1,8 @@
 [SddmGreeterTheme]
-Name=Maldives
-Description=Maldives Theme
-Author=Abdurrahman AVCI
-Copyright=(c) 2013, Abdurrahman AVCI
+Name=spidle-sddm
+Description= A theme for me eric spidle
+Author= Eric Spidle
+Copyright=(c) 2025, Abdurrahman AVCI
 License=CC-BY-SA
 Type=sddm-theme
 Version=0.1
@@ -11,6 +11,6 @@ Screenshot=maldives.jpg
 MainScript=Main.qml
 ConfigFile=Themes/dark-fire.conf
 TranslationsDirectory=translations
-Email=abdurrahmanavci@gmail.com
-Theme-Id=maldives
+Email=ericspidledev@gmail.com
+Theme-Id=spidle-sddm
 Theme-API=2.0

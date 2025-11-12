@@ -58,52 +58,56 @@ Rectangle {
         }
     }
 
-    Background {
-        anchors.fill: parent
+    Image {
+        id: sideImage
+        anchors.right: parent.right
         source: config.background
-        fillMode: Image.PreserveAspectCrop
-        onStatusChanged: {
-            if (status == Image.Error && source != config.defaultBackground) {
-                source = config.defaultBackground
+        width: parent.width * 0.65
+        height: parent.height
+
+        Rectangle {
+            anchors.fill: parent
+            color: "transparent"
+
+            Clock {
+                id: clock
+                anchors.margins: 20
+                anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter
+                timeFont.family: config.Font
+                dateFont.family: config.Font
+                color: config.Orange
             }
+
         }
     }
 
     Rectangle {
-        anchors.fill: parent
-        color: "transparent"
-        //visible: primaryScreen
+        color: config.Navy
+        height: parent.height
+        width: parent.width - sideImage.width
+        anchors.left: parent.left
 
-        Clock {
-            id: clock
-            anchors.margins: 5
-            anchors.top: parent.top; anchors.right: parent.right
-
-            color: "white"
-            timeFont.family: "Oxygen"
-        }
-
-        Image {
+    Rectangle {
             id: rectangle
             anchors.centerIn: parent
-            width: Math.max(320, mainColumn.implicitWidth + 50)
+            width: parent.width/ 2
             height: Math.max(320, mainColumn.implicitHeight + 50)
-
-            source: "rectangle.png"
-
+            color: config.Orange
+            radius: 10
             Column {
                 id: mainColumn
                 anchors.centerIn: parent
                 spacing: 12
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: "black"
+                    color: config.Light
                     verticalAlignment: Text.AlignVCenter
                     height: text.implicitHeight
                     width: parent.width
-                    text: textConstants.welcomeText.arg(sddm.hostName)
+                    text: "Login to Arch"
                     wrapMode: Text.WordWrap
                     font.pixelSize: 24
+                    font.family: config.Font
                     elide: Text.ElideRight
                     horizontalAlignment: Text.AlignHCenter
                 }
@@ -115,14 +119,21 @@ Rectangle {
                         id: lblName
                         width: parent.width
                         text: textConstants.userName
+                        font.family: config.Font
                         font.bold: true
                         font.pixelSize: 12
+                        color: config.Light
                     }
 
                     TextBox {
                         id: name
+                        color: config.Dark
+                        borderColor: config.Dark
+                        focusColor: config.Dark
+                        textColor: config.Light
                         width: parent.width; height: 30
                         text: userModel.lastUser
+                        font.family: config.Font
                         font.pixelSize: 14
 
                         KeyNavigation.backtab: rebootButton; KeyNavigation.tab: password
@@ -143,6 +154,8 @@ Rectangle {
                         id: lblPassword
                         width: parent.width
                         text: textConstants.password
+                        color: config.Light
+                        font.family: config.Font
                         font.bold: true
                         font.pixelSize: 12
                     }
@@ -151,6 +164,10 @@ Rectangle {
                         id: password
                         width: parent.width; height: 30
                         font.pixelSize: 14
+                        color: config.Dark
+                        borderColor: config.Dark
+                        focusColor: config.Dark
+                        textColor: config.Light
 
                         KeyNavigation.backtab: name; KeyNavigation.tab: session
 
@@ -179,17 +196,20 @@ Rectangle {
                             width: parent.width
                             text: textConstants.session
                             wrapMode: TextEdit.WordWrap
+                            font.family: config.Font
                             font.bold: true
                             font.pixelSize: 12
+                            color: config.Light
                         }
 
                         ComboBox {
                             id: session
+                            color: config.Dark
                             width: parent.width; height: 30
                             font.pixelSize: 14
-
-                            arrowIcon: "angle-down.png"
-
+                            textColor: config.Light
+                            arrowColor: config.Dark
+                            arrowIcon: config.arrow
                             model: sessionModel
                             index: sessionModel.lastIndex
 
@@ -207,6 +227,7 @@ Rectangle {
                             id: lblLayout
                             width: parent.width
                             text: textConstants.layout
+                            color: config.Light
                             wrapMode: TextEdit.WordWrap
                             font.bold: true
                             font.pixelSize: 12
@@ -216,9 +237,10 @@ Rectangle {
                             id: layoutBox
                             width: parent.width; height: 30
                             font.pixelSize: 14
-
-                            arrowIcon: "angle-down.png"
-
+                            color: config.Dark
+                            arrowIcon: config.arrow
+                            textColor: config.Light
+                            arrowColor: config.Dark
                             KeyNavigation.backtab: session; KeyNavigation.tab: loginButton
                         }
                     }
@@ -228,9 +250,11 @@ Rectangle {
                     width: parent.width
                     Text {
                         id: errorMessage
+                        font.family: config.Font
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: textConstants.prompt
+                        text: "       "
                         font.pixelSize: 10
+                        color: config.Light
                     }
                 }
 
@@ -241,30 +265,35 @@ Rectangle {
                                                     shutdownButton.implicitWidth,
                                                     rebootButton.implicitWidth, 80) + 8
                     Button {
+                        color: config.Dark
                         id: loginButton
                         text: textConstants.login
                         width: parent.btnWidth
 
+                        font.family: config.Font
                         onClicked: sddm.login(name.text, password.text, sessionIndex)
 
                         KeyNavigation.backtab: layoutBox; KeyNavigation.tab: shutdownButton
                     }
 
                     Button {
+                        color: config.Dark
                         id: shutdownButton
                         text: textConstants.shutdown
                         width: parent.btnWidth
 
+                        font.family: config.Font
                         onClicked: sddm.powerOff()
 
                         KeyNavigation.backtab: loginButton; KeyNavigation.tab: rebootButton
                     }
 
                     Button {
+                        color: config.Dark
                         id: rebootButton
                         text: textConstants.reboot
                         width: parent.btnWidth
-
+                        font.family: config.Font
                         onClicked: sddm.reboot()
 
                         KeyNavigation.backtab: shutdownButton; KeyNavigation.tab: name
